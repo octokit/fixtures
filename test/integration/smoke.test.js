@@ -35,7 +35,7 @@ test("Missing Accept header", async () => {
     });
     throw new Error("request should fail");
   } catch (error) {
-    expect(error.message).toMatch("No match for request");
+    expect(error.response.data.message).toMatch("No match for request");
   }
 });
 
