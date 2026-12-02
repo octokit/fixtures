@@ -23,7 +23,7 @@ test("reqheaders additions", async () => {
     });
     throw new Error("should fail without X-Foo header");
   } catch (error) {
-    expect(error.message).toMatch("No match for request");
+    expect(error.response.data.message).toMatch("No match for request");
   }
 
   try {
@@ -70,7 +70,7 @@ test("scope additions", async () => {
     },
     maxRedirects: 0,
   }).catch((error) => {
-    if (/No match for request/.test(error.message)) {
+    if (/No match for request/.test(error.response?.data?.message)) {
       expect(mock.explain(error)).toBeFalsy();
     }
 
