@@ -23,7 +23,7 @@ test("reqheaders additions", async () => {
     });
     throw new Error("should fail without X-Foo header");
   } catch (error) {
-    expect(error.message).toMatch("No match for request");
+    expect(error.response.data.message).toMatch("No match for request");
   }
 
   try {
