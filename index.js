@@ -50,10 +50,8 @@ function mock(fixtures, additions) {
       return [].concat(...mocks.map((mock) => mock.pendingMocks()));
     },
     explain(error) {
-      // nock >= 14 replies with a 501 JSON response instead of throwing
-      const nockMessage = /^Nock: No match/.test(error.message)
-        ? error.message
-        : error.response?.data?.message;
+      // nock replies with a 501 JSON response for unmatched requests
+      const nockMessage = error.response?.data?.message;
       if (!/^Nock: No match/.test(nockMessage)) {
         throw error;
       }
